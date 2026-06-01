@@ -1,0 +1,195 @@
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+/* =========================================================
+   AWESOMIC DESIGN SYSTEM STYLES & TOKENS
+   ========================================================= */
+:root {
+  /* Colors */
+  --color-obsidian: #09090b;
+  --color-ink: #18181b;
+  --color-graphite: #3f3f46;
+  --color-slate: #52525b;
+  --color-steel: #71717a;
+  --color-ash: #a1a1aa;
+  --color-pebble: #d4d4d8;
+  --color-fog: #ececee;
+  --color-mist: #f4f4f5;
+  --color-snow: #ffffff;
+  --color-ember: #ff5a00;
+  --color-orchid-flash: #fe45e2;
+
+  /* Typography */
+  --font-cosmica: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Spacing */
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-28: 28px;
+  --spacing-32: 32px;
+  --spacing-36: 36px;
+  --spacing-40: 40px;
+  --spacing-48: 48px;
+  --spacing-64: 64px;
+  --spacing-68: 68px;
+  --spacing-80: 80px;
+  --spacing-120: 120px;
+
+  /* Border Radii */
+  --radius-cards: 36px;
+  --radius-cards-compact: 28px;
+  --radius-buttons: 36px;
+  --radius-inputs: 14px;
+  --radius-badges: 12px;
+
+  /* Surfaces */
+  --surface-canvas: var(--color-mist);
+  --surface-card-white: var(--color-snow);
+  --surface-card-muted: var(--color-fog);
+  --surface-dark-surface: var(--color-obsidian);
+
+  /* Elevation Shadows */
+  --shadow-subtle: rgba(255, 255, 255, 0.5) 0px 0.5px 0px 0px inset, rgba(117, 123, 133, 0.4) 0px 9px 14px -5px inset, rgb(44, 46, 52) 0px 0px 0px 1.5px, rgba(0, 0, 0, 0.14) 0px 4px 6px 0px;
+  --shadow-md: rgba(0, 0, 0, 0.04) 0px 4px 12px 0px;
+}
+
+/* =========================================================
+   APPLICATION GLOBAL DEFAULTS
+   ========================================================= */
+body {
+  background-color: var(--surface-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-cosmica);
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom font preset classes */
+.font-preset-elegant {
+  --font-cosmica: Georgia, Cambria, 'Times New Roman', Times, serif;
+}
+
+.font-preset-geometric {
+  --font-cosmica: 'Outfit', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* =========================================================
+   SEMANTIC COLOR & STYLE CLASS MAPPINGS FOR PAGES
+   ========================================================= */
+.bg-warm-canvas {
+  background-color: var(--surface-canvas) !important;
+}
+
+.bg-parchment-card {
+  background-color: var(--surface-card-white) !important;
+}
+
+.border-stone-surface {
+  border-color: var(--surface-card-muted) !important;
+}
+
+.bg-stone-surface {
+  background-color: var(--surface-card-muted) !important;
+}
+
+.text-charcoal-primary {
+  color: var(--surface-dark-surface) !important;
+}
+
+.bg-charcoal-primary {
+  background-color: var(--surface-dark-surface) !important;
+}
+
+.text-ember-orange {
+  color: var(--color-ember) !important;
+}
+
+.bg-ember-orange {
+  background-color: var(--color-ember) !important;
+}
+
+.bg-midnight {
+  background-color: var(--surface-dark-surface) !important;
+  color: #ffffff !important;
+}
+
+.bg-midnight:hover {
+  background-color: #1e1e20 !important;
+}
+
+.text-graphite {
+  color: var(--color-graphite) !important;
+}
+
+.text-ash {
+  color: var(--color-ash) !important;
+}
+
+/* Border radiuses classes */
+.rounded-cards {
+  border-radius: var(--radius-cards) !important;
+}
+
+.rounded-buttonspill {
+  border-radius: var(--radius-buttons) !important;
+}
+
+/* Tactile primary pressed glass pill button shadow */
+.shadow-subtle {
+  box-shadow: var(--shadow-subtle) !important;
+}
+
+/* =========================================================
+   PWA PRINT & PRINT ONLY ENGINE
+   ========================================================= */
+@media print {
+  body {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  footer {
+    display: none !important;
+  }
+
+  header {
+    display: none !important;
+  }
+
+  aside {
+    display: none !important;
+  }
+
+  nav {
+    display: none !important;
+  }
+
+  .print-page-break {
+    page-break-before: always !important;
+    break-before: page !important;
+    padding-top: 2rem !important;
+  }
+
+  .page-break-inside-avoid {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Force display text alignment and standard layouts */
+  .pdf-cover-page {
+    min-height: 100vh !important;
+    display: flex !important;
+    flex-col: column !important;
+    justify-content: space-between !important;
+  }
+}
