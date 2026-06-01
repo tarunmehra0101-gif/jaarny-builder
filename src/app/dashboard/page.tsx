@@ -32,7 +32,7 @@ import {
   AlertTriangle,
   FolderOpen
 } from 'lucide-react';
-import { db, UserProfile, Itinerary } from '../../utils/db';
+import { db, UserProfile, Itinerary } from '@/app/utils/db';
 
 function AgentDashboardContent() {
   const router = useRouter();

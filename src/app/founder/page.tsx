@@ -25,7 +25,7 @@ import {
   CheckCircle2,
   Tv
 } from 'lucide-react';
-import { db, UserProfile } from '../../utils/db';
+import { db, UserProfile } from '@/app/utils/db';
 
 const AGENCY_TICKERS = [
   { agent: "Rajeev Kohli", agency: "Creative Travel New Delhi", amount: "₹24,50,000", client: "Harrison Family", dest: "Rajasthan Royal Retreat", logo: "RK" },

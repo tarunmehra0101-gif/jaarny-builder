@@ -20,7 +20,7 @@ import {
   WifiOff,
   UserCheck
 } from 'lucide-react';
-import { db, UserProfile, Itinerary, ItineraryDay, ItineraryItem } from '../../../utils/db';
+import { db, UserProfile, Itinerary, ItineraryDay, ItineraryItem } from '@/app/utils/db';
 
 export default function ClientItineraryView() {
   const params = useParams();

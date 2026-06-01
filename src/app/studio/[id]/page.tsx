@@ -42,8 +42,8 @@ import {
   ItineraryItem, 
   CatalogItem,
   ItemType
-} from '../../../utils/db';
-import { JaarnyAiCoPilot } from '../../../utils/mockAi';
+} from '@/app/utils/db';
+import { JaarnyAiCoPilot } from '@/app/utils/mockAi';
 
 function ItineraryStudioContent() {
   const params = useParams();
