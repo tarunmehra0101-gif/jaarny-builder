@@ -998,6 +998,14 @@ export const db = {
     return data;
   },
 
+  async deleteAssetFromLibrary(assetId: string): Promise<void> {
+    const { error } = await supabase
+      .from('catalog_assets')
+      .delete()
+      .eq('id', assetId);
+    if (error) throw error;
+  },
+
   // 6. Metrics & Analytics Engine
   async logEvent(agentId: string, eventType: string, itineraryId?: string, metadata?: any): Promise<void> {
     await supabase
