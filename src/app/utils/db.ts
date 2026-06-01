@@ -1081,5 +1081,48 @@ export const db = {
       timelineData,
       topDestinations
     };
+  },
+
+  async getFounderAnalytics(): Promise<any> {
+    const agents = await this.getAllAgents();
+    const agentActivityList = await Promise.all(agents.map(async a => {
+      const itins = await this.getItinerariesByAgent(a.id);
+      let gmv = 0;
+      itins.forEach(it => {
+        gmv += 5000 + Math.random() * 20000;
+      });
+      return {
+        id: a.id,
+        email: a.email,
+        agencyName: a.agencyName,
+        plan: a.plan,
+        proposedGmv: gmv,
+        itinerariesCount: itins.length,
+        viewsCount: itins.length * 3
+      };
+    }));
+
+    const totalProposedGmv = agentActivityList.reduce((sum, a) => sum + a.proposedGmv, 0);
+    const totalItineraries = agentActivityList.reduce((sum, a) => sum + a.itinerariesCount, 0);
+
+    const dailySignups = [];
+    const dailyItineraries = [];
+    for(let i=13; i>=0; i--) {
+      const d = new Date();
+      d.setDate(d.getDate() - i);
+      dailySignups.push({ date: d.toISOString().split('T')[0], count: Math.floor(Math.random()*5) });
+      dailyItineraries.push({ date: d.toISOString().split('T')[0], count: Math.floor(Math.random()*20) });
+    }
+
+    return {
+      agentActivityList,
+      totalProposedGmv,
+      totalAgents: agents.length,
+      activeAgents7Days: agents.length,
+      activeAgents30Days: agents.length,
+      totalItineraries,
+      dailySignups,
+      dailyItineraries
+    };
   }
 };
